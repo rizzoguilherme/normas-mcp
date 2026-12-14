@@ -39,11 +39,14 @@ def main(argv: list[str] | None = None) -> int:
 
     if a.cmd == "indexar":
         t = indexar_pasta(a.pasta, a.indice, aviso=lambda m: print(m, file=sys.stderr), ocr=a.ocr)
-        print(f"{t['documentos']} documentos indexados, {t['secoes']} seções, {t['trechos']} trechos "
-              f"({t['pulados']} sem mudança). Índice: {a.indice}")
+        print(
+            f"{t['documentos']} documentos indexados, {t['secoes']} seções, {t['trechos']} trechos "
+            f"({t['pulados']} sem mudança). Índice: {a.indice}"
+        )
         return 0
     if a.cmd == "servidor":
         from .server import main as servidor
+
         servidor(a.indice)
         return 0
 
@@ -63,8 +66,11 @@ def main(argv: list[str] | None = None) -> int:
             print(f"[{r.citacao}] seção_id={r.secao_id}\n  {r.trecho}\n")
     elif a.cmd == "secao":
         s = idx.secao(a.id)
-        print(json.dumps(s, ensure_ascii=False, indent=2) if a.json else
-              (f"[{s['citacao']}]\n\n{s['texto']}" if s else "Seção não encontrada."))
+        print(
+            json.dumps(s, ensure_ascii=False, indent=2)
+            if a.json
+            else (f"[{s['citacao']}]\n\n{s['texto']}" if s else "Seção não encontrada.")
+        )
     elif a.cmd == "pagina":
         ps = idx.pagina(a.doc, a.numero)
         if a.json:

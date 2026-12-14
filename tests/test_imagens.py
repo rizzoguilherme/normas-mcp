@@ -21,9 +21,13 @@ def test_imagem_da_pagina_de_pdf(pasta_pdfs, tmp_path):
 def test_imagem_de_markdown_usa_pdf_irmao(pasta_pdfs, tmp_path):
     pasta = tmp_path / "md"
     pasta.mkdir()
-    (pasta / "MFP-01.md").write_text("<!-- page: 1 -->\nMANUAL\n<!-- page: 2 -->\n1. INTRODUÇÃO\nTexto.\n", encoding="utf-8")
+    (pasta / "MFP-01.md").write_text(
+        "<!-- page: 1 -->\nMANUAL\n<!-- page: 2 -->\n1. INTRODUÇÃO\nTexto.\n", encoding="utf-8"
+    )
     shutil.copy(pasta_pdfs / "MFP-01.pdf", pasta / "MFP-01.pdf")
-    (pasta / "catalogo.csv").write_text("arquivo,codigo,titulo,edicao\nMFP-01.md,MFP-01,MANUAL,1ª Ed\n", encoding="utf-8")
+    (pasta / "catalogo.csv").write_text(
+        "arquivo,codigo,titulo,edicao\nMFP-01.md,MFP-01,MANUAL,1ª Ed\n", encoding="utf-8"
+    )
     indexar_pasta(pasta, tmp_path / "i.sqlite3", aviso=lambda *_: None)
     idx = Indice(tmp_path / "i.sqlite3")
     assert len(idx.documentos()) == 1  # o PDF irmão não vira documento duplicado
@@ -64,7 +68,8 @@ def test_catalogo_com_subpastas(pasta_pdfs, tmp_path):
     (pasta / "textos" / "a.md").write_text("<!-- page: 1 -->\n1. TEXTO\nAlgo.\n", encoding="utf-8")
     shutil.copy(pasta_pdfs / "MFP-01.pdf", pasta / "pdfs" / "Manual X 2 Ed.pdf")
     (pasta / "catalogo.csv").write_text(
-        "arquivo,codigo,titulo,edicao,pdf\ntextos/a.md,MX,MANUAL X,2ª Ed,pdfs/Manual X 2 Ed.pdf\n", encoding="utf-8")
+        "arquivo,codigo,titulo,edicao,pdf\ntextos/a.md,MX,MANUAL X,2ª Ed,pdfs/Manual X 2 Ed.pdf\n", encoding="utf-8"
+    )
     indexar_pasta(pasta, tmp_path / "i.sqlite3", aviso=lambda *_: None)
     idx = Indice(tmp_path / "i.sqlite3")
     assert [d["codigo"] for d in idx.documentos()] == ["MX"]

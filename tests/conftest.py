@@ -4,13 +4,28 @@ import pytest
 from fpdf import FPDF
 
 PAGINAS = [
-    ["MANUAL FICTÍCIO DE PAGAMENTOS", "2 Ed OUT 26", "", "SUMÁRIO", "1. INTRODUÇÃO ........ 2",
-     "2. RETENÇÕES ........ 3"],
-    ["1. INTRODUÇÃO", "Este manual de exemplo descreve o fluxo de pagamento de notas fiscais.",
-     "1.1 Objetivo", "Orientar o setor financeiro sobre liquidação e pagamento."],
-    ["2. RETENÇÕES", "Toda nota fiscal sujeita a retenção gera um DARF no momento do pagamento.",
-     "2.1 Prazo do DARF", "O DARF deve ser recolhido até o dia 20 do mês seguinte ao fato gerador.",
-     "2.2 Suprimento de fundos", "Despesas de pequeno vulto seguem limites próprios."],
+    [
+        "MANUAL FICTÍCIO DE PAGAMENTOS",
+        "2 Ed OUT 26",
+        "",
+        "SUMÁRIO",
+        "1. INTRODUÇÃO ........ 2",
+        "2. RETENÇÕES ........ 3",
+    ],
+    [
+        "1. INTRODUÇÃO",
+        "Este manual de exemplo descreve o fluxo de pagamento de notas fiscais.",
+        "1.1 Objetivo",
+        "Orientar o setor financeiro sobre liquidação e pagamento.",
+    ],
+    [
+        "2. RETENÇÕES",
+        "Toda nota fiscal sujeita a retenção gera um DARF no momento do pagamento.",
+        "2.1 Prazo do DARF",
+        "O DARF deve ser recolhido até o dia 20 do mês seguinte ao fato gerador.",
+        "2.2 Suprimento de fundos",
+        "Despesas de pequeno vulto seguem limites próprios.",
+    ],
 ]
 
 

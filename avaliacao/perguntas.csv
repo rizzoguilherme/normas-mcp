@@ -1,0 +1,45 @@
+pergunta,esperado
+qual o valor máximo de cada suprimento de fundos?,10.1|4.1;10.1|4.3
+posso dividir a compra em vários suprimentos para não passar do limite?,10.1|4.4
+em quantos dias o suprido presta contas do suprimento?,10.1|10;10.1|11
+quem não pode receber suprimento de fundos?,10.1|12
+como pagar a fatura do cartão corporativo no SIAFI?,10.1|9.2
+como devolver dinheiro de saque não usado do cartão?,10.1|9.4
+como cancelar restos a pagar não processados?,DCont-5|12;DCont-1|7.3
+quando o empenho pode ser inscrito em restos a pagar?,DCont-5|5;DCont-1|7.1
+desbloqueio de restos a pagar não processados,DCont-5|11
+revalidação de restos a pagar pela LC 215/2025,DCont-5|13
+quando cabe dispensa de licitação?,9.2|8.2;Lei 14.133/2021|Art. 75
+quando a licitação é inexigível?,9.2|8.1;Lei 14.133/2021|Art. 74
+como funciona o pregão?,9.2|7.1
+o que é o plano de contratação anual?,9.2|5.2
+documentos de habilitação do licitante,9.2|6.9;Lei 14.133/2021|Art. 62
+prazo de recurso depois do julgamento da licitação,9.2|6.10;Lei 14.133/2021|Art. 165
+como fazer pesquisa de preços com fornecedores?,3.1|2.4
+quais os erros mais comuns na pesquisa de preços?,3.1|7
+o que o fiscal do contrato faz?,10.2|7;Lei 14.133/2021|Art. 117
+qual a duração máxima de contrato de serviço contínuo?,10.2|4;Lei 14.133/2021|Art. 106;Lei 14.133/2021|Art. 107
+acréscimo de 25% no valor do contrato,10.2|12;Lei 14.133/2021|Art. 125;9.2|9.2
+segregação de funções na unidade gestora,2.1|2
+rol de responsáveis no SIAFI,2.1|1
+quem entrega a declaração de bens e rendas?,2.1|3
+base de cálculo da retenção de tributos,Retencao-de-Tributos-na-Fonte|2.4;Retencao-de-Tributos-na-Fonte|4.4
+retenção de imposto no pagamento com suprimento de fundos,Retencao-de-Tributos-na-Fonte|4.8
+quais tributos federais são retidos na fonte de pessoa jurídica?,Retencao-de-Tributos-na-Fonte|4.3;Retencao-de-Tributos-na-Fonte|4
+como economizar na conta de água do quartel?,DGO-2|3
+o que é o SISADE?,11.1|10
+como apurar dano ao erário por sindicância?,11.1|3.2
+quando instaurar tomada de contas especial?,11.1|3.3
+perfis de usuário do sistema de diárias e passagens,7.1|2.3
+como o militar presta contas da viagem?,7.1|6.1
+prazo de prestação de contas de diárias e devolução de valores,7.1|6.1;7.1|6.2
+conformidade de registro de gestão,8.1|;4.3|3.5
+pagamento de despesas de exercícios anteriores,DCont-1|8;CPEx-1|1.11
+o que é o termo de execução descentralizada?,DCont-6|2;DCont-6|2.1
+despesa sem empenho prévio é permitida?,Lei 4.320/1964|Art. 60
+o que é a liquidação da despesa?,Lei 4.320/1964|Art. 63;10.1|9.1
+regime de adiantamento para despesas que não podem esperar o processo normal,Lei 4.320/1964|Art. 68;Decreto 93.872/1986|Art. 45
+restos a pagar processados e não processados definição legal,Lei 4.320/1964|Art. 36
+obrigação de despesa nos dois últimos quadrimestres do mandato,LC 101/2000|Art. 42
+limite de gastos com pessoal da União,LC 101/2000|Art. 19;LC 101/2000|Art. 20
+saque com cartão de pagamento do governo,Decreto 6.370/2008|Art. 2;10.1|7

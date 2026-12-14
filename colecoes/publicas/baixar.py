@@ -37,8 +37,14 @@ def main() -> int:
             print(f"ERRO {f['codigo']}: {e}", file=sys.stderr)
             if not destino.exists():
                 continue
-        linhas.append({"arquivo": f"pdfs/{destino.name}", "codigo": f["codigo"], "titulo": f["titulo"],
-                       "edicao": f"compilado em {hoje}"})
+        linhas.append(
+            {
+                "arquivo": f"pdfs/{destino.name}",
+                "codigo": f["codigo"],
+                "titulo": f["titulo"],
+                "edicao": f"compilado em {hoje}",
+            }
+        )
     with (AQUI / "catalogo.csv").open("w", encoding="utf-8", newline="") as saida:
         w = csv.DictWriter(saida, fieldnames=["arquivo", "codigo", "titulo", "edicao"])
         w.writeheader()

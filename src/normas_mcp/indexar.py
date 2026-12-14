@@ -36,6 +36,7 @@ CREATE VIRTUAL TABLE IF NOT EXISTS fts USING fts5(
 
 TAMANHO_TRECHO = 1200  # caracteres, aproximado
 EXTENSOES = {".pdf", ".md", ".txt"}
+IGNORAR = {"readme.md", "readme.txt", "license.md", "changelog.md", "contributing.md"}  # documentação da pasta
 _MARCA_PAGINA = re.compile(r"^\s*<!--\s*(?:page|p[áa]gina)\s*:?\s*(\d+)\s*-->\s*$", re.I | re.M)
 
 
@@ -53,7 +54,10 @@ def ler_catalogo(pasta: Path) -> dict[str, dict[str, str]]:
     if not arq.exists():
         return {}
     with arq.open(encoding="utf-8-sig", newline="") as f:
-        return {r["arquivo"].strip().replace("\\", "/"): {k: (v or "").strip() for k, v in r.items()} for r in csv.DictReader(f)}
+        return {
+            r["arquivo"].strip().replace("\\", "/"): {k: (v or "").strip() for k, v in r.items()}
+            for r in csv.DictReader(f)
+        }
 
 
 def paginas_pdf(caminho: Path) -> tuple[list[str], str]:
@@ -75,7 +79,7 @@ def paginas_texto(caminho: Path) -> list[str]:
         paginas: dict[int, str] = {}
         for i, m in enumerate(marcas):
             fim = marcas[i + 1].start() if i + 1 < len(marcas) else len(bruto)
-            paginas[int(m.group(1))] = paginas.get(int(m.group(1)), "") + bruto[m.end():fim]
+            paginas[int(m.group(1))] = paginas.get(int(m.group(1)), "") + bruto[m.end() : fim]
         return [paginas.get(n, "") for n in range(1, max(paginas) + 1)]
     return bruto.split("\f")
 
@@ -86,8 +90,9 @@ def ocr_pdf(caminho: Path, aviso=print) -> Path | None:
         aviso("aviso: instale ocrmypdf (com tesseract-ocr-por) para ler PDFs escaneados")
         return None
     saida = Path(tempfile.mkdtemp(prefix="normas-ocr-")) / caminho.name
-    r = subprocess.run(["ocrmypdf", "-q", "--skip-text", "-l", "por+eng", str(caminho), str(saida)],
-                       capture_output=True, text=True)
+    r = subprocess.run(
+        ["ocrmypdf", "-q", "--skip-text", "-l", "por+eng", str(caminho), str(saida)], capture_output=True, text=True
+    )
     if r.returncode != 0:
         aviso(f"aviso: OCR falhou em {caminho.name}: {r.stderr.strip()[:200]}")
         return None
@@ -131,10 +136,10 @@ def dividir_trechos(secao: Secao) -> list[tuple[int, int, str]]:
         atual.append((pag, linha))
         tamanho += len(linha) + 1
         if tamanho >= TAMANHO_TRECHO:
-            trechos.append((ini, pag, " ".join(l for _, l in atual)))
+            trechos.append((ini, pag, " ".join(t for _, t in atual)))
             atual, ini, tamanho = [], None, 0
     if atual:
-        trechos.append((ini, atual[-1][0], " ".join(l for _, l in atual)))
+        trechos.append((ini, atual[-1][0], " ".join(t for _, t in atual)))
     return trechos
 
 
@@ -180,9 +185,11 @@ def indexar_pasta(pasta: str | Path, indice: str | Path, aviso=print, ocr: bool 
     _migrar(con)
     total = {"documentos": 0, "secoes": 0, "trechos": 0, "pulados": 0}
 
-    arquivos = sorted(p for p in pasta.rglob("*") if p.suffix.lower() in EXTENSOES and p.name != "catalogo.csv")
+    arquivos = sorted(p for p in pasta.rglob("*") if p.suffix.lower() in EXTENSOES and p.name.lower() not in IGNORAR)
     # PDF que já tem versão em texto (.md/.txt irmão ou citado no catálogo) só serve para imagem, não vira documento
-    pdfs_de_apoio = {Path(achar_pdf(a, pasta, item_catalogo(catalogo, a, pasta))) for a in arquivos if a.suffix.lower() != ".pdf"}
+    pdfs_de_apoio = {
+        Path(achar_pdf(a, pasta, item_catalogo(catalogo, a, pasta))) for a in arquivos if a.suffix.lower() != ".pdf"
+    }
     arquivos = [a for a in arquivos if a.resolve() not in pdfs_de_apoio]
     for arq in arquivos:
         dados = arq.read_bytes()
@@ -223,7 +230,7 @@ def indexar_pasta(pasta: str | Path, indice: str | Path, aviso=print, ocr: bool 
         con.execute("DELETE FROM secoes WHERE codigo=?", (codigo,))
 
         for s in dividir_secoes(paginas, titulo):
-            texto = "\n".join(l for _, l in s.linhas)
+            texto = "\n".join(t for _, t in s.linhas)
             cur = con.execute(
                 "INSERT INTO secoes(codigo,titulo,pagina_ini,pagina_fim,texto) VALUES(?,?,?,?,?)",
                 (codigo, s.titulo, s.pagina_ini, s.linhas[-1][0], texto),
@@ -241,8 +248,16 @@ def indexar_pasta(pasta: str | Path, indice: str | Path, aviso=print, ocr: bool 
         con.execute(
             "INSERT OR REPLACE INTO documentos(codigo,titulo,edicao,arquivo,paginas,sha256,indexado_em,pdf) "
             "VALUES(?,?,?,?,?,?,?,?)",
-            (codigo, titulo, edicao, str(arq.relative_to(pasta)), len(paginas), sha,
-             datetime.now(timezone.utc).isoformat(timespec="seconds"), achar_pdf(arq, pasta, cat)),
+            (
+                codigo,
+                titulo,
+                edicao,
+                str(arq.relative_to(pasta)),
+                len(paginas),
+                sha,
+                datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                achar_pdf(arq, pasta, cat),
+            ),
         )
         total["documentos"] += 1
         con.commit()

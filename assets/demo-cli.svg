@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" viewBox="0 0 720 300" role="img" aria-labelledby="t d">
+  <title id="t">Exemplo de busca no terminal</title>
+  <desc id="d">O comando normas buscar devolve o artigo 75 da Lei 14.133/2021, página 42, com o trecho que casou. O comando normas imagem salva a página 42 como PNG.</desc>
+  <style>
+    .m { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; font-size: 13.5px; }
+    .p { fill: #7EE787; }
+    .c { fill: #E6EDF3; }
+    .r { fill: #F2B43A; font-weight: 700; }
+    .t { fill: #9DA7B3; }
+    .h { fill: #FFD580; font-weight: 700; }
+  </style>
+  <rect width="720" height="300" rx="12" fill="#0D1117"/>
+  <rect width="720" height="34" rx="12" fill="#161B22"/>
+  <rect y="22" width="720" height="12" fill="#161B22"/>
+  <circle cx="22" cy="17" r="6" fill="#FF5F57"/>
+  <circle cx="42" cy="17" r="6" fill="#FEBC2E"/>
+  <circle cx="62" cy="17" r="6" fill="#28C840"/>
+  <text x="360" y="22" text-anchor="middle" class="m t" font-size="12">normas-mcp</text>
+
+  <text class="m" x="22" y="66"><tspan class="p">$ </tspan><tspan class="c">normas buscar "licitação dispensável valor" --doc "Lei 14.133/2021" -n 1</tspan></text>
+  <text class="m r" x="22" y="96">[Lei 14.133/2021 (LEI DE LICITAÇÕES E CONTRATOS ADMINISTRATIVOS,</text>
+  <text class="m r" x="22" y="114"> compilado em 13/12/2026), seção Art. 75, p. 42]</text>
+  <text class="m t" x="22" y="138">  …É <tspan class="h">«dispensável»</tspan> a <tspan class="h">«licitação»</tspan>: I - para contratação que envolva <tspan class="h">«valores»</tspan></text>
+  <text class="m t" x="22" y="156">  inferiores a R$ 100.000,00 (cem mil reais), no caso de obras e serviços de</text>
+  <text class="m t" x="22" y="174">  engenharia ou de serviços de manutenção de veículos automotores; …</text>
+
+  <text class="m" x="22" y="214"><tspan class="p">$ </tspan><tspan class="c">normas imagem "Lei 14.133/2021" 42 -o art75.png</tspan></text>
+  <text class="m r" x="22" y="244">[Lei 14.133/2021 (LEI DE LICITAÇÕES E CONTRATOS ADMINISTRATIVOS,</text>
+  <text class="m r" x="22" y="262"> compilado em 13/12/2026), p. 42]<tspan class="c" font-weight="400"> imagem salva em art75.png</tspan></text>
+</svg>

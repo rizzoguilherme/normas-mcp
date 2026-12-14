@@ -14,9 +14,7 @@ STOP = set(
 _TITULO = re.compile(r"^(?P<num>\d{1,2}(?:\.\d{1,2}){0,4})\.?\s+(?P<nome>[A-Za-zÀ-ÿ“\"].{1,110})$")
 _SUMARIO = re.compile(r"(\.{3,}|…{2,}|_{3,})\s*\d+\s*$|\s\d{1,3}\s*$")
 _MARKDOWN = re.compile(r"^[#>\s*_|-]+|[*_]+$")
-_EDICAO = re.compile(
-    r"(\d{1,2})\s*[ªaº]?\s*Ed(?:i[çc][ãa]o)?\.?[\s\W_]{0,6}([A-Za-zÇç]{3,9})\.?[\s/]*(\d{2,4})", re.I
-)
+_EDICAO = re.compile(r"(\d{1,2})\s*[ªaº]?\s*Ed(?:i[çc][ãa]o)?\.?[\s\W_]{0,6}([A-Za-zÇç]{3,9})\.?[\s/]*(\d{2,4})", re.I)
 _CODIGO = re.compile(r"^((?:[A-Za-z]{2,6}\s){0,2}[A-Za-z]{0,6}\.?\s?\d{1,3}(?:\.\d{1,3})*)(?=\s|$)")
 
 
@@ -30,8 +28,10 @@ def limpar_linha(linha: str) -> str:
 
 
 def linha_de_sumario(linha: str) -> bool:
-    """Linha de sumário/índice ('2. RETENÇÕES ........ 3'): fica fora do índice de busca."""
-    return bool(re.search(r"(\.{4,}|…{2,}|_{4,})\s*\d+\s*$", linha))
+    """Linha de sumário/índice ('2. RETENÇÕES ........ 3' ou '| 6.9 HABILITAÇÃO | 24 |'): fica fora da busca."""
+    if re.search(r"(\.{4,}|…{2,}|_{4,})\s*\d+\s*$", linha):
+        return True
+    return bool(re.match(r"^\|?\s*\d{1,2}(\.\d{1,2})*\.?\s+\S.*\|\s*\d{1,3}\s*\|\s*$", linha))
 
 
 def termos(consulta: str) -> list[str]:
@@ -65,9 +65,15 @@ def titulo_secao(linha: str) -> tuple[str, str] | None:
     if not m or _SUMARIO.search(linha):
         return None
     nome = m.group("nome").strip()
+    if "|" in nome:  # linha de tabela
+        return None
+    num = m.group("num").rstrip(".")
+    misto = any(c.islower() for c in nome)
+    if "." not in num and misto and (nome.endswith(".") or ": " in nome):
+        return None  # item de lista numerada ("2 Clicar em NOVA PESQUISA.")
     if len(nome.split()) > 14 or nome.endswith((",", ";", ":")) or ", " in nome[:25]:
         return None
-    if not (nome[0].isupper() or nome[0] in "“\""):
+    if not (nome[0].isupper() or nome[0] in '“"'):
         return None
     return m.group("num"), f"{m.group('num')} {nome}"
 
@@ -83,7 +89,7 @@ def metadados_do_nome(stem: str) -> tuple[str, str, str]:
     nome = " ".join(stem.replace("_", " ").split(" - ")[0].split())
     m = _CODIGO.match(nome)
     codigo = m.group(1).strip() if m and len(m.group(1)) <= 12 else ""
-    resto = nome[len(codigo):].strip() if codigo else nome
+    resto = nome[len(codigo) :].strip() if codigo else nome
     ed = _EDICAO.search(resto)
     titulo = resto[: ed.start()].strip(" -") if ed else ""
     if len(titulo.split()) < 2:

@@ -26,7 +26,9 @@ class Resultado:
 
     @property
     def paginas(self) -> str:
-        return f"p. {self.pagina_ini}" if self.pagina_ini == self.pagina_fim else f"p. {self.pagina_ini}-{self.pagina_fim}"
+        return (
+            f"p. {self.pagina_ini}" if self.pagina_ini == self.pagina_fim else f"p. {self.pagina_ini}-{self.pagina_fim}"
+        )
 
     @property
     def citacao(self) -> str:
@@ -48,7 +50,8 @@ class Indice:
 
     def documentos(self) -> list[dict]:
         cols = ("codigo", "titulo", "edicao", "arquivo", "paginas")
-        return [dict(zip(cols, r)) for r in self.con.execute(f"SELECT {','.join(cols)} FROM documentos ORDER BY codigo")]
+        linhas = self.con.execute(f"SELECT {','.join(cols)} FROM documentos ORDER BY codigo")
+        return [dict(zip(cols, r, strict=True)) for r in linhas]
 
     def _consulta(self, expr: str, documento: str | None, limite: int) -> list[Resultado]:
         sql = (
@@ -72,13 +75,13 @@ class Indice:
         todos = " AND ".join(f'"{w}"*' for w in raizes)
         algum = " OR ".join(f'"{w}"*' for w in raizes)
         res: list[Resultado] = []
-        vistos: set[tuple] = set()
+        vistos: set[int] = set()
+        folga = limite * 4  # trechos da mesma seção se repetem; busca mais para sobrar seções diferentes
 
         def junta(lista):
             for r in lista:
-                chave = (r.secao_id, r.pagina_ini, r.trecho)
-                if chave not in vistos:
-                    vistos.add(chave)
+                if r.secao_id not in vistos:  # uma vez por seção: o melhor trecho dela
+                    vistos.add(r.secao_id)
                     res.append(r)
 
         if not documento:  # documento cujo título casa com a pergunta sobe para o topo
@@ -86,9 +89,9 @@ class Indice:
                 tit = set(termos(d["titulo"]))
                 if sum(any(x.startswith(w[:6]) for x in tit) for w in ws) >= 2:
                     junta(self._consulta(algum, d["codigo"], 2))
-        junta(self._consulta(todos, documento, limite))
-        if len(res) < 3:
-            junta(self._consulta(algum, documento, limite))
+        junta(self._consulta(todos, documento, folga))
+        if len(res) < limite:
+            junta(self._consulta(algum, documento, folga))
         return res[:limite]
 
     def secao(self, secao_id: int) -> dict | None:
@@ -102,8 +105,11 @@ class Indice:
         res = Resultado(r[0], r[1], r[2], r[3], secao_id, r[4], r[5], "")
         return {"citacao": res.citacao, "texto": r[6]}
 
-    def imagem_pagina(self, documento: str, pagina: int, largura: int = 1400, formato: str = "png") -> tuple[bytes, str]:
-        """Imagem (png ou jpeg) da página do PDF original e a citação. LookupError se não houver PDF ou a página não existir."""
+    def imagem_pagina(
+        self, documento: str, pagina: int, largura: int = 1400, formato: str = "png"
+    ) -> tuple[bytes, str]:
+        """Imagem (png ou jpeg) da página do PDF original e a citação.
+        LookupError se não houver PDF ou a página não existir."""
         cols = {r[1] for r in self.con.execute("PRAGMA table_info(documentos)")}
         sel = "titulo, edicao, " + ("pdf" if "pdf" in cols else "''")
         r = self.con.execute(f"SELECT {sel} FROM documentos WHERE codigo = ?", (documento,)).fetchone()
@@ -111,7 +117,10 @@ class Indice:
             raise LookupError(f"documento {documento} não está no índice")
         titulo, edicao, pdf = r
         if not pdf or not Path(pdf).is_file():
-            raise LookupError(f"{documento} está sem PDF original; ponha o PDF ao lado do texto ou na coluna 'pdf' do catalogo.csv e reindexe")
+            raise LookupError(
+                f"{documento} está sem PDF original; ponha o PDF ao lado do texto "
+                "ou na coluna 'pdf' do catalogo.csv e reindexe"
+            )
         import pypdfium2 as pdfium
 
         doc = pdfium.PdfDocument(pdf)

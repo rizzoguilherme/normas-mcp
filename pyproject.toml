@@ -6,7 +6,14 @@ readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"
 authors = [{ name = "Guilherme Rizzo" }]
-keywords = ["mcp", "rag", "pdf", "normas", "administração pública", "siafi"]
+keywords = ["mcp", "rag", "pdf", "normas", "administração pública", "siafi", "licitações"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: End Users/Desktop",
+    "Natural Language :: Portuguese (Brazilian)",
+    "Programming Language :: Python :: 3",
+    "Topic :: Text Processing :: Indexing",
+]
 dependencies = [
     "pypdf>=4.0",
     "mcp>=1.2",
@@ -14,12 +21,20 @@ dependencies = [
     "pillow>=12.3.0",
 ]
 
+[project.urls]
+Repository = "https://github.com/rizzoguilherme/normas-mcp"
+Changelog = "https://github.com/rizzoguilherme/normas-mcp/blob/main/CHANGELOG.md"
+
 [project.scripts]
 normas = "normas_mcp.cli:main"
 normas-mcp = "normas_mcp.server:main"
 
 [dependency-groups]
-dev = ["pytest>=8", "fpdf2>=2.7"]
+dev = [
+    "pytest>=8",
+    "fpdf2>=2.7",
+    "ruff>=0.17.7",
+]
 
 [build-system]
 requires = ["hatchling"]
@@ -30,3 +45,10 @@ packages = ["src/normas_mcp"]
 
 [tool.hatch.build.targets.sdist]
 exclude = ["colecoes"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
