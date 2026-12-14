@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+dist/
+# PDFs e índices não vão para o repositório (pesados; cada um baixa ou indexa os seus)
+*.pdf
+*.sqlite3
+catalogo.csv
+# exceção: catálogos das coleções que acompanham o projeto
+!colecoes/*/catalogo.csv

@@ -1,0 +1,32 @@
+[project]
+name = "normas-mcp"
+version = "0.1.0"
+description = "Pergunte às suas normas em PDF: busca com citação de documento, seção e página, via CLI ou servidor MCP."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [{ name = "Guilherme Rizzo" }]
+keywords = ["mcp", "rag", "pdf", "normas", "administração pública", "siafi"]
+dependencies = [
+    "pypdf>=4.0",
+    "mcp>=1.2",
+    "pypdfium2>=5.15.2",
+    "pillow>=12.3.0",
+]
+
+[project.scripts]
+normas = "normas_mcp.cli:main"
+normas-mcp = "normas_mcp.server:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "fpdf2>=2.7"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/normas_mcp"]
+
+[tool.hatch.build.targets.sdist]
+exclude = ["colecoes"]
