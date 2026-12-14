@@ -40,10 +40,11 @@ Tudo roda na sua máquina, sem GPU e sem chave de API. Os PDFs e o índice não 
 flowchart LR
     P[PDFs, .md ou .txt] --> I[normas indexar]
     I --> DB[(índice SQLite<br/>seções, trechos, páginas)]
-    DB --> CLI[normas buscar / secao / pagina / imagem]
-    DB --> S[normas-mcp]
-    S <-->|buscar, ler_secao| C[Claude]
+    DB --> CLI[terminal<br/>normas buscar / secao / pagina / imagem]
+    DB --> S[servidor normas-mcp]
+    S -->|buscar, ler_secao| T[trecho com citação]
     S -->|ver_pagina| IMG[imagem da página<br/>do PDF original]
+    T --> C[Claude]
     IMG --> C
 ```
 
