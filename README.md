@@ -95,8 +95,8 @@ Para rodar: `uv run python avaliacao/avaliar.py --indice ~/.normas-mcp/indice.sq
 Ainda não está no PyPI. Instale direto do GitHub:
 
 ```bash
-uv tool install git+https://github.com/rizzoguilherme/normas-mcp
-# ou: pipx install git+https://github.com/rizzoguilherme/normas-mcp
+uv tool install normas-mcp
+# ou: pipx install normas-mcp (ou pip install normas-mcp)
 ```
 
 ```bash

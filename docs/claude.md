@@ -3,7 +3,7 @@
 ## 1. Instalar e indexar
 
 ```bash
-uv tool install git+https://github.com/rizzoguilherme/normas-mcp
+uv tool install normas-mcp
 normas indexar ~/normas
 normas buscar "suprimento de fundos"   # confira que acha algo antes de ligar no Claude
 ```
